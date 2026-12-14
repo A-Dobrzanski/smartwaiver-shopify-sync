@@ -1,0 +1,37 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum WaiverStatus {
+  PENDING
+  SIGNED
+  ERROR
+}
+
+model Waiver {
+  id                    String       @id @default(cuid())
+  shopifyOrderGid       String       @unique
+  shopifyOrderNumericId String?
+  shopifyCustomerGid    String?
+  externalId            String       @unique
+  smartwaiverId         String?      @unique
+  prefillId             String?
+  templateId            String
+  prefillUrl            String? @db.Text
+  status                WaiverStatus @default(PENDING)
+  signedAt              DateTime?
+  expirationDate        DateTime?
+  lastWebhookEvent      String?
+  errorMessage          String? @db.Text
+  createdAt             DateTime     @default(now())
+  updatedAt             DateTime     @updatedAt
+
+  @@index([shopifyCustomerGid])
+  @@index([smartwaiverId])
+  @@index([status])
+}
