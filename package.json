@@ -1,0 +1,38 @@
+{
+  "name": "asylum-shopify-smartwaiver-integration",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Base Shopify + Smartwaiver integration for Asylum Skatepark Liability Waiver.",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "prisma generate && tsc",
+    "start": "node scripts/start.cjs",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "smartwaiver:template": "tsx src/scripts/get-template.ts",
+    "smartwaiver:webhook": "tsx src/scripts/configure-webhook.ts",
+    "smartwaiver:prefill": "tsx src/scripts/test-prefill.ts",
+    "shopify:test": "tsx src/scripts/test-shopify.ts",
+    "shopify:metafields": "tsx src/scripts/setup-smartwaiver-metafields.ts",
+    "shopify:metafields:test": "tsx src/scripts/test-shopify-metafields.ts",
+    "postinstall": "prisma generate"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.15.0",
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.3.0",
+    "dotenv": "^17.2.1",
+    "express": "^5.1.0",
+    "mysql2": "^3.24.5",
+    "prisma": "^6.19.3",
+    "typescript": "^5.9.3",
+    "zod": "^4.0.17"
+  },
+  "devDependencies": {
+    "tsx": "^4.20.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
